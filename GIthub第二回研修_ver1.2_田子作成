@@ -1,0 +1,459 @@
+
+# Git/GitHub演習（初学者向け改訂版）
+
+---
+
+# 演習の全体像（最初に追加）
+
+### 今日やること（流れ）
+
+Gitの操作は、以下の順番で行います。
+
+```text
+① GitHubからファイルを取得する（Clone）
+↓
+② 自分専用の作業場所を作る（Branch）
+↓
+③ ファイルを編集する（Modify）
+↓
+④ 変更を記録対象にする（Add）
+↓
+⑤ 変更履歴を保存する（Commit）
+↓
+⑥ GitHubに送る（Push）
+↓
+⑦ レビュー依頼を出す（Pull Request）
+```
+
+---
+
+# Step0 事前確認
+
+### 必要なもの
+
+以下が準備できていることを確認してください。
+
+| 確認項目                | 確認方法                        |
+| ------------------- | --------------------------- |
+| GitHubアカウント         | ログインできる                     |
+| Gitインストール済み         | Git Bashが開ける                |
+| Antigravityインストール済み | 起動できる                       |
+| SSHキー設定済み           | `ssh -T git@github.com` が成功 |
+
+---
+
+# Clone（リポジトリをコピーする）
+
+## 目的
+
+GitHubにある共有ファイルを、**自分のPCにコピーする**
+
+---
+
+## Step1 GitHubを開く
+
+ブラウザで以下を開きます。
+
+```text
+https://github.com/Gritwise/git-sandbox
+```
+
+---
+
+## Step2 Clone用URLをコピー
+
+### 操作方法
+
+1. 右上の **Code** をクリック
+2. **SSH** を選択
+3. URL右側のコピーアイコンを押す
+
+---
+
+### コピーされる文字列の例
+
+```bash
+git@github.com:Gritwise/git-sandbox.git
+```
+
+---
+
+## Step3 Git Bashを開く
+
+### Windowsの場合
+
+1. デスクトップを右クリック
+2. **Git Bash Here** を選択
+
+---
+
+## Step4 cloneコマンドを実行
+
+以下を入力します。
+
+```bash
+git clone git@github.com:Gritwise/git-sandbox.git
+```
+
+---
+
+### 成功するとこうなる
+
+```text
+Cloning into 'git-sandbox'...
+Receiving objects...
+Resolving deltas...
+```
+
+---
+
+### よくあるエラー
+
+#### Permission denied (publickey)
+
+SSHキー登録が未完了です。
+
+---
+
+## Step5 フォルダへ移動
+
+cloneしたフォルダに入ります。
+
+```bash
+cd git-sandbox
+```
+
+---
+
+### 確認
+
+```bash
+pwd
+```
+
+表示例：
+
+```text
+/c/Users/あなたの名前/git-sandbox
+```
+
+---
+
+# Branch（自分専用の作業場所を作る）
+
+## 目的
+
+他の人の作業に影響を与えず編集する
+
+---
+
+## Step1 ブランチ作成
+
+以下を入力します。
+
+```bash
+git checkout -b feature/add-username-doc
+```
+
+---
+
+### コマンドの意味
+
+```text
+checkout → 切り替える
+-b       → 新しく作る
+feature/add-username-doc → ブランチ名
+```
+
+---
+
+### 成功例
+
+```text
+Switched to a new branch 'feature/add-username-doc'
+```
+
+---
+
+## Step2 現在の状態確認
+
+```bash
+git status
+```
+
+---
+
+### 表示例
+
+```text
+On branch feature/add-username-doc
+```
+
+これが出ればOKです。
+
+---
+
+# Modify（ファイルを編集する）
+
+## 目的
+
+実際に変更を加える
+
+---
+
+## Step1 Antigravityを起動
+
+---
+
+## Step2 フォルダを開く
+
+```text
+git-sandbox
+```
+
+を選択
+
+---
+
+## Step3 対象ファイルを開く
+
+以下をクリック
+
+```text
+docs
+ └ rule
+    └ coding_guidelines.md
+```
+
+---
+
+## Step4 自分のルールを追加
+
+例：
+
+```markdown
+- 変数名は意味が分かる名前にする
+```
+
+または
+
+```markdown
+- コメントは必要最小限にする
+```
+
+---
+
+## Step5 保存
+
+```text
+Ctrl + S
+```
+
+---
+
+# Add（変更を登録対象にする）
+
+## 目的
+
+「この変更を保存したい」とGitに伝える
+
+---
+
+## 実行
+
+```bash
+git add *
+```
+
+---
+
+### 意味
+
+```text
+変更したファイル全部を
+コミット対象にする
+```
+
+---
+
+## 確認
+
+```bash
+git status
+```
+
+---
+
+### 成功例
+
+```text
+Changes to be committed:
+```
+
+---
+
+# Commit（履歴を保存）
+
+## 目的
+
+変更内容を記録する
+
+---
+
+## 実行
+
+```bash
+git commit -m "Add my coding rule"
+```
+
+---
+
+### 意味
+
+```text
+-m → メッセージを付ける
+```
+
+---
+
+### メッセージ例
+
+```text
+Add my coding rule
+Update coding guideline
+Fix typo
+```
+
+---
+
+### 成功例
+
+```text
+1 file changed
+```
+
+---
+
+# Push（GitHubへ送信）
+
+## 目的
+
+自分の変更をGitHubへアップロード
+
+---
+
+## 実行
+
+```bash
+git push origin feature/add-username-doc
+```
+
+---
+
+### 意味
+
+```text
+origin → GitHub
+feature/add-username-doc → 送るブランチ
+```
+
+---
+
+### 成功例
+
+```text
+Enumerating objects...
+Writing objects...
+```
+
+---
+
+# Pull Request（レビュー依頼）
+
+## 目的
+
+変更をチームへ提出する
+
+---
+
+## Step1 GitHubへ戻る
+
+ブラウザでリポジトリを開く
+
+---
+
+## Step2 緑ボタンを押す
+
+```text
+Compare & pull request
+```
+
+---
+
+## Step3 内容確認
+
+確認ポイント
+
+```text
+base: main
+compare: feature/add-username-doc
+```
+
+---
+
+## Step4 作成
+
+```text
+Create pull request
+```
+
+を押す
+
+---
+
+## 完了
+
+以下が表示されたら成功です。
+
+```text
+Open
+```
+
+---
+
+# 困ったときの確認コマンド
+
+## 今どこにいる？
+
+```bash
+pwd
+```
+
+---
+
+## 状態確認
+
+```bash
+git status
+```
+
+---
+
+## ブランチ確認
+
+```bash
+git branch
+```
+
+---
+
+# 初学者がよくつまずくポイント
+
+| エラー                  | 原因       | 対処               |
+| -------------------- | -------- | ---------------- |
+| not a git repository | フォルダが違う  | `cd git-sandbox` |
+| nothing to commit    | addしていない | `git add *`      |
+| Permission denied    | SSH未設定   | 公開キー確認           |
+| branch not found     | 名前違い     | push時のブランチ名確認    |
+
+---
